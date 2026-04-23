@@ -1,0 +1,13 @@
+services:
+  chat:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      CHAT_DB_PATH: /data/chat.db
+    volumes:
+      - chat-data:/data
+    restart: always
+
+volumes:
+  chat-data:

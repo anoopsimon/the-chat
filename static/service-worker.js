@@ -1,0 +1,4 @@
+const CACHE="saved-messages-v6",PRECACHE=["/","/static/style.css?v=6","/static/script.js?v=6","/static/manifest.json?v=6","/static/icon.svg"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE)));self.skipWaiting()});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
+self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.pathname==="/messages")return;if(r.mode==="navigate"){e.respondWith(fetch(r).catch(()=>caches.match("/")));return}if(u.origin===location.origin){e.respondWith(caches.match(r).then(c=>c||fetch(r).then(rsp=>{caches.open(CACHE).then(cache=>cache.put(r,rsp.clone()));return rsp}).catch(()=>caches.match("/"))))}});

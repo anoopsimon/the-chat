@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Saved Messages">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4df0a3"/>
+      <stop offset="1" stop-color="#27c37e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="#0b0f14"/>
+  <path d="M142 154c0-26 21-47 47-47h134c26 0 47 21 47 47v120c0 26-21 47-47 47h-74l-60 58v-58h-0.1c-26 0-46.9-21-46.9-47V154z" fill="url(#g)"/>
+  <path d="M188 182h136M188 232h106" stroke="#07110c" stroke-width="24" stroke-linecap="round"/>
+</svg>

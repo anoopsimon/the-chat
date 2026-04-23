@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0f14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Saved">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Saved Messages</title>
+    <link rel="manifest" href="/static/manifest.json?v=6">
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/static/icon.svg">
+    <link rel="stylesheet" href="/static/style.css?v=6">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Self-hosted notes</div>
+          <h1>Saved Messages</h1>
+        </div>
+        <div class="status-group">
+          <span id="unread" class="badge hidden">0</span>
+          <span id="status" class="status">Connecting</span>
+        </div>
+      </header>
+      <div class="controls">
+        <button id="starFilterBtn" class="ghost-btn" type="button" aria-pressed="false">Starred only</button>
+        <button id="clearStarsBtn" class="ghost-btn" type="button">Clear stars</button>
+        <button id="clearChatBtn" class="ghost-btn" type="button">Clear chat</button>
+      </div>
+
+      <main class="chat" id="chat">
+        <div id="emptyState" class="empty-state">No messages yet. Send one from any device.</div>
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions"></div>
+      </main>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="Message"
+          aria-label="Message"
+        ></textarea>
+        <input id="fileInput" type="file" hidden>
+        <button id="attachButton" class="attach-btn" type="button" aria-label="Attach file">Attach</button>
+        <button id="recordButton" class="record-btn" type="button" aria-label="Record voice clip">Rec</button>
+        <button id="sendButton" type="submit">Send</button>
+      </form>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+    <script src="/static/script.js?v=6"></script>
+  </body>
+</html>
